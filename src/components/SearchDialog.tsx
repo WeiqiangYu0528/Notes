@@ -67,7 +67,7 @@ export function SearchDialog({ index }: SearchDialogProps) {
             placeholder="Search notes..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="flex-1 bg-transparent text-fg placeholder:text-muted outline-none text-sm font-serif"
+            className="flex-1 bg-transparent text-fg placeholder:text-muted outline-none text-sm font-sans"
           />
           <kbd className="text-xs text-muted border border-border rounded px-1.5 py-0.5">esc</kbd>
         </div>
@@ -80,8 +80,8 @@ export function SearchDialog({ index }: SearchDialogProps) {
                   onClick={() => { router.push(`/notes/${item.slug}`); setOpen(false) }}
                   className="w-full text-left px-4 py-3 hover:bg-card transition-colors duration-150"
                 >
-                  <div className="text-sm font-semibold text-fg">{item.title}</div>
-                  <div className="text-xs text-muted mt-0.5 line-clamp-1">{item.summary}</div>
+                  <div className="text-sm font-semibold font-sans text-fg">{item.title}</div>
+                  <div className="text-xs font-sans text-muted mt-0.5 line-clamp-1">{item.summary}</div>
                 </button>
               </li>
             ))}

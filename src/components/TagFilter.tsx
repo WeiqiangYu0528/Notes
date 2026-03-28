@@ -31,7 +31,7 @@ export function TagFilter({ tags, activeTag }: TagFilterProps) {
           <button
             key={tag}
             onClick={() => handleTag(tag)}
-            className={`px-3 py-1 rounded-full text-sm font-serif transition-colors duration-200 cursor-pointer ${
+            className={`px-3 py-1 rounded-full text-sm font-sans transition-colors duration-200 cursor-pointer ${
               isActive
                 ? 'bg-accent text-bg'
                 : 'bg-card text-muted hover:text-fg'

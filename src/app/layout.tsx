@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Lora } from 'next/font/google'
+import { Lora, Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Header } from '@/components/Header'
@@ -10,6 +10,12 @@ import { siteConfig } from '../../site.config'
 const lora = Lora({
   subsets: ['latin'],
   variable: '--font-lora',
+  display: 'swap',
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
   display: 'swap',
 })
 
@@ -29,7 +35,7 @@ export default function RootLayout({
   const searchIndex = buildSearchIndex()
 
   return (
-    <html lang="en" suppressHydrationWarning className={lora.variable}>
+    <html lang="en" suppressHydrationWarning className={`${lora.variable} ${inter.variable}`}>
       <body>
         <ThemeProvider>
           <Header />

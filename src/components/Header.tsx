@@ -17,7 +17,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-muted hover:text-fg transition-colors duration-200"
+              className="text-sm font-sans text-muted hover:text-fg transition-colors duration-200"
             >
               {item.label}
             </Link>

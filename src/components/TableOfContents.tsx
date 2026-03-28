@@ -30,7 +30,7 @@ export function TableOfContents({ items }: { items: TOCItem[] }) {
 
   return (
     <nav className="sticky top-8">
-      <p className="text-xs uppercase tracking-widest text-muted mb-3 font-semibold">
+      <p className="text-xs font-sans uppercase tracking-widest text-muted mb-3 font-semibold">
         On this page
       </p>
       <ul className="space-y-1.5">
@@ -41,7 +41,7 @@ export function TableOfContents({ items }: { items: TOCItem[] }) {
           >
             <a
               href={`#${item.id}`}
-              className={`text-sm transition-colors duration-200 block ${
+              className={`text-sm font-sans transition-colors duration-200 block ${
                 activeId === item.id
                   ? 'text-accent'
                   : 'text-muted hover:text-fg'

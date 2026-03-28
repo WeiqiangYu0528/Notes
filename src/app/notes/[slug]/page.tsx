@@ -42,10 +42,7 @@ const mdxOptions = {
       [
         rehypePrettyCode,
         {
-          theme: {
-            dark: 'github-dark-dimmed',
-            light: 'github-light',
-          },
+          theme: 'github-dark-dimmed',
         },
       ],
     ],
@@ -73,7 +70,7 @@ export default async function NotePage({ params }: NotePageProps) {
         <h1 className="text-3xl font-semibold text-fg mb-4 leading-tight" style={{ fontFamily: 'var(--font-serif)' }}>
           {note.title}
         </h1>
-        <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
+        <div className="flex flex-wrap items-center gap-3 text-sm font-sans text-muted">
           <span>{formatDate(note.date)}</span>
           <span>·</span>
           <span>{note.readingTime}</span>
