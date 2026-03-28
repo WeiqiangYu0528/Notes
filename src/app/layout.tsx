@@ -7,6 +7,8 @@ import { SearchDialog } from '@/components/SearchDialog'
 import { buildSearchIndex } from '@/lib/search'
 import { siteConfig } from '../../site.config'
 
+export const dynamic = 'force-dynamic'
+
 const lora = Lora({
   subsets: ['latin'],
   variable: '--font-lora',

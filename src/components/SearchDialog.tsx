@@ -30,7 +30,13 @@ export function SearchDialog({ index }: SearchDialogProps) {
     function handleKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
-        setOpen((v) => !v)
+        setOpen((current) => {
+          const next = !current
+          if (next) {
+            setQuery('')
+          }
+          return next
+        })
       }
       if (e.key === 'Escape') setOpen(false)
     }
@@ -40,7 +46,6 @@ export function SearchDialog({ index }: SearchDialogProps) {
 
   useEffect(() => {
     if (open) {
-      setQuery('')
       requestAnimationFrame(() => inputRef.current?.focus())
     }
   }, [open])

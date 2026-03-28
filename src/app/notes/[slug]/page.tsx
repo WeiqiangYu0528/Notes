@@ -1,20 +1,12 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { MDXRemote } from 'next-mdx-remote/rsc'
-import rehypePrettyCode from 'rehype-pretty-code'
-import rehypeSlug from 'rehype-slug'
-import { getAllNotes, getNoteBySlug, extractTOC } from '@/lib/notes'
+import { getNoteBySlug, extractTOC } from '@/lib/notes'
+import { noteMdxOptions } from '@/lib/mdx'
 import { TableOfContents } from '@/components/TableOfContents'
-import { siteConfig } from '../../../../site.config'
-
-export const dynamicParams = false
 
 interface NotePageProps {
   params: Promise<{ slug: string }>
-}
-
-export async function generateStaticParams() {
-  return getAllNotes().map((note) => ({ slug: note.slug }))
 }
 
 export async function generateMetadata({ params }: NotePageProps): Promise<Metadata> {
@@ -33,20 +25,6 @@ function formatDate(dateStr: string): string {
     day: 'numeric',
     year: 'numeric',
   })
-}
-
-const mdxOptions = {
-  mdxOptions: {
-    rehypePlugins: [
-      rehypeSlug,
-      [
-        rehypePrettyCode,
-        {
-          theme: 'github-dark-dimmed',
-        },
-      ],
-    ],
-  },
 }
 
 export default async function NotePage({ params }: NotePageProps) {
@@ -109,7 +87,7 @@ export default async function NotePage({ params }: NotePageProps) {
       {/* Note content */}
       <article className="prose-note">
         {/* @ts-expect-error -- MDXRemote options type */}
-        <MDXRemote source={note.content} options={mdxOptions} />
+        <MDXRemote source={note.content} options={noteMdxOptions} />
       </article>
     </div>
   )

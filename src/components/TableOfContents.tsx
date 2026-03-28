@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import type { TOCItem } from '@/lib/notes'
+import { normalizeTocHash, pickActiveTocId } from '@/lib/toc-active'
 
 export function TableOfContents({ items }: { items: TOCItem[] }) {
   const [activeId, setActiveId] = useState<string>('')
@@ -9,15 +10,26 @@ export function TableOfContents({ items }: { items: TOCItem[] }) {
   useEffect(() => {
     if (items.length === 0) return
 
+    const syncActiveIdFromHash = () => {
+      const nextActiveId = normalizeTocHash(window.location.hash)
+      if (nextActiveId) {
+        setActiveId(nextActiveId)
+      }
+    }
+
+    syncActiveIdFromHash()
+
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id)
-          }
+        const nextActiveId = pickActiveTocId(entries)
+        if (nextActiveId) {
+          setActiveId(nextActiveId)
         }
       },
-      { rootMargin: '0px 0px -70% 0px', threshold: 1.0 }
+      {
+        rootMargin: '-10% 0px -65% 0px',
+        threshold: [0, 0.25, 1],
+      }
     )
 
     for (const item of items) {
@@ -25,7 +37,12 @@ export function TableOfContents({ items }: { items: TOCItem[] }) {
       if (el) observer.observe(el)
     }
 
-    return () => observer.disconnect()
+    window.addEventListener('hashchange', syncActiveIdFromHash)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('hashchange', syncActiveIdFromHash)
+    }
   }, [items])
 
   return (
@@ -41,6 +58,8 @@ export function TableOfContents({ items }: { items: TOCItem[] }) {
           >
             <a
               href={`#${item.id}`}
+              onClick={() => setActiveId(item.id)}
+              aria-current={activeId === item.id ? 'location' : undefined}
               className={`text-sm font-sans transition-colors duration-200 block ${
                 activeId === item.id
                   ? 'text-accent'

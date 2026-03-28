@@ -1,4 +1,10 @@
-import { getAllNotes, getNoteBySlug, getAllTags, extractTOC } from '@/lib/notes'
+import {
+  getAllNotes,
+  getNoteBySlug,
+  getAllTags,
+  extractTOC,
+  hasFencedCodeBlocks,
+} from '@/lib/notes'
 
 describe('getAllNotes', () => {
   it('returns published notes sorted by date descending', () => {
@@ -78,5 +84,25 @@ More text.
 
   it('returns empty array for content with no headings', () => {
     expect(extractTOC('Just a paragraph.')).toEqual([])
+  })
+})
+
+describe('hasFencedCodeBlocks', () => {
+  it('returns true when content contains fenced code blocks', () => {
+    const content = `
+Intro text.
+
+\`\`\`tsx
+export function Example() {
+  return <div />
+}
+\`\`\`
+`
+
+    expect(hasFencedCodeBlocks(content)).toBe(true)
+  })
+
+  it('returns false when content has no fenced code blocks', () => {
+    expect(hasFencedCodeBlocks('Just a paragraph.\n\n`inline code` only.')).toBe(false)
   })
 })

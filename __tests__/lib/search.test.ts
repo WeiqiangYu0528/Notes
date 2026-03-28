@@ -1,4 +1,4 @@
-import { buildSearchIndex, type SearchItem } from '@/lib/search'
+import { buildSearchIndex } from '@/lib/search'
 
 describe('buildSearchIndex', () => {
   it('returns an array of search items', () => {

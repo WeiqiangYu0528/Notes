@@ -5,6 +5,7 @@ import readingTime from 'reading-time'
 import GithubSlugger from 'github-slugger'
 
 const CONTENT_DIR = path.join(process.cwd(), 'content')
+const SAFE_NOTE_SLUG_REGEX = /^[a-zA-Z0-9_-]+$/
 
 export interface Note {
   slug: string
@@ -21,6 +22,10 @@ export interface TOCItem {
   id: string
   text: string
   level: number
+}
+
+export function isValidNoteSlug(slug: string): boolean {
+  return SAFE_NOTE_SLUG_REGEX.test(slug)
 }
 
 export function getAllNotes(includeDrafts = false): Note[] {
@@ -51,7 +56,7 @@ export function getAllNotes(includeDrafts = false): Note[] {
 
 export function getNoteBySlug(slug: string): Note | null {
   // Validate slug contains only safe characters
-  if (!/^[a-zA-Z0-9_-]+$/.test(slug)) return null
+  if (!isValidNoteSlug(slug)) return null
 
   const filePath = path.join(CONTENT_DIR, `${slug}.md`)
   // Ensure the resolved path is within CONTENT_DIR
@@ -100,4 +105,8 @@ export function extractTOC(content: string): TOCItem[] {
   }
 
   return toc
+}
+
+export function hasFencedCodeBlocks(content: string): boolean {
+  return /^[\t ]*```/m.test(content)
 }
