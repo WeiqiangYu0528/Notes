@@ -26,6 +26,10 @@
     --accent: #c9a96e;
     --border: #e8e2d8;
     --card: #f5f0e8;
+    --prose-body: #3a3530;
+    --inline-code-bg: #ede8df;
+    --inline-code-border: #ddd6c8;
+    --inline-code-fg: #7a4a20;
   }
 
   /* Dark mode (Navy + Gold, ref: thariq.io professional) */
@@ -36,6 +40,10 @@
     --accent: hsl(43 65% 48%);
     --border: hsl(215 20% 25%);
     --card: hsl(215 30% 15%);
+    --prose-body: hsl(42 30% 85%);
+    --inline-code-bg: hsl(215 25% 20%);
+    --inline-code-border: hsl(215 20% 28%);
+    --inline-code-fg: hsl(43 60% 65%);
   }
 
   html {
@@ -85,7 +93,7 @@
 
   .prose-note p {
     margin-bottom: 1.4rem;
-    color: #3a3530;
+    color: var(--prose-body);
   }
 
   .prose-note a {
@@ -109,7 +117,7 @@
 
   .prose-note li {
     margin-bottom: 0.4rem;
-    color: #3a3530;
+    color: var(--prose-body);
   }
 
   .prose-note li::marker {
@@ -124,15 +132,15 @@
     font-style: italic;
   }
 
-  /* Inline code: warm parchment pill */
+  /* Inline code: warm parchment pill (light) / navy pill (dark) */
   .prose-note code:not(pre code) {
     font-family: var(--font-mono);
     font-size: 0.84em;
-    background: #ede8df;
-    border: 1px solid #ddd6c8;
+    background: var(--inline-code-bg);
+    border: 1px solid var(--inline-code-border);
     padding: 0.15em 0.4em;
     border-radius: 4px;
-    color: #7a4a20;
+    color: var(--inline-code-fg);
   }
 
   /* Code block: warm dark slate */
