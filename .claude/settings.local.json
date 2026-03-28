@@ -15,7 +15,13 @@
       "Bash(git -C /Users/weiqiangyu/Downloads/notes config user.email \"weiqiangyu@example.com\")",
       "Bash(git -C /Users/weiqiangyu/Downloads/notes config user.name \"Weiqiang Yu\")",
       "Bash(git -C /Users/weiqiangyu/Downloads/notes add -A)",
-      "Bash(git -C /Users/weiqiangyu/Downloads/notes commit -m \"feat: scaffold Next.js 15 project with dependencies\")"
+      "Bash(git -C /Users/weiqiangyu/Downloads/notes commit -m \"feat: scaffold Next.js 15 project with dependencies\")",
+      "Bash(node:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(npm run:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }
