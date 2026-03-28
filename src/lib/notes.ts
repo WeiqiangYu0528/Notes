@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import readingTime from 'reading-time'
+import GithubSlugger from 'github-slugger'
 
 const CONTENT_DIR = path.join(process.cwd(), 'content')
 
@@ -49,7 +50,14 @@ export function getAllNotes(includeDrafts = false): Note[] {
 }
 
 export function getNoteBySlug(slug: string): Note | null {
+  // Validate slug contains only safe characters
+  if (!/^[a-zA-Z0-9_-]+$/.test(slug)) return null
+
   const filePath = path.join(CONTENT_DIR, `${slug}.md`)
+  // Ensure the resolved path is within CONTENT_DIR
+  const resolved = path.resolve(filePath)
+  if (!resolved.startsWith(path.resolve(CONTENT_DIR) + path.sep)) return null
+
   if (!fs.existsSync(filePath)) return null
 
   const raw = fs.readFileSync(filePath, 'utf-8')
@@ -81,16 +89,13 @@ export function getAllTags(): { tag: string; count: number }[] {
 export function extractTOC(content: string): TOCItem[] {
   const headingRegex = /^(#{2,3})\s+(.+)$/gm
   const toc: TOCItem[] = []
+  const slugger = new GithubSlugger()
   let match: RegExpExecArray | null
 
   while ((match = headingRegex.exec(content)) !== null) {
     const level = match[1].length
     const text = match[2].trim()
-    const id = text
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '')
-      .trim()
-      .replace(/\s+/g, '-')
+    const id = slugger.slug(text)
     toc.push({ id, text, level })
   }
 

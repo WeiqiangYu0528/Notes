@@ -7,6 +7,8 @@ import { getAllNotes, getNoteBySlug, extractTOC } from '@/lib/notes'
 import { TableOfContents } from '@/components/TableOfContents'
 import { siteConfig } from '../../../../site.config'
 
+export const dynamicParams = false
+
 interface NotePageProps {
   params: Promise<{ slug: string }>
 }

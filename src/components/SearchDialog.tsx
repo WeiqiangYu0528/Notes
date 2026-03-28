@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Fuse from 'fuse.js'
 import type { SearchItem } from '@/lib/search'
@@ -15,11 +15,14 @@ export function SearchDialog({ index }: SearchDialogProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
 
-  const fuse = new Fuse(index, {
-    keys: ['title', 'summary', 'tags', 'content'],
-    threshold: 0.35,
-    minMatchCharLength: 2,
-  })
+  const fuse = useMemo(
+    () => new Fuse(index, {
+      keys: ['title', 'summary', 'tags', 'content'],
+      threshold: 0.35,
+      minMatchCharLength: 2,
+    }),
+    [index]
+  )
 
   const results = query.length >= 2 ? fuse.search(query).slice(0, 8) : []
 
@@ -38,7 +41,7 @@ export function SearchDialog({ index }: SearchDialogProps) {
   useEffect(() => {
     if (open) {
       setQuery('')
-      setTimeout(() => inputRef.current?.focus(), 50)
+      requestAnimationFrame(() => inputRef.current?.focus())
     }
   }, [open])
 
