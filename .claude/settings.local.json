@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s https://www.thariq.io/?mode=professional)",
+      "Bash(curl -s https://www.thariq.io/_astro/_slug_.D8OLNmPC.css)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack)",
+      "Bash(printf 'n\\\\n')",
+      "Bash(npx create-next-app@latest /Users/weiqiangyu/Downloads/notes --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack)",
+      "Bash(printf '\\\\nn\\\\n')",
+      "Bash(printf 'n\\\\nn\\\\n')",
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack)",
+      "Bash(npx create-next-app@latest --help)",
+      "Bash(npx:*)",
+      "Bash(npm install:*)",
+      "Bash(git -C /Users/weiqiangyu/Downloads/notes config user.email \"weiqiangyu@example.com\")",
+      "Bash(git -C /Users/weiqiangyu/Downloads/notes config user.name \"Weiqiang Yu\")",
+      "Bash(git -C /Users/weiqiangyu/Downloads/notes add -A)",
+      "Bash(git -C /Users/weiqiangyu/Downloads/notes commit -m \"feat: scaffold Next.js 15 project with dependencies\")"
+    ]
+  }
+}
