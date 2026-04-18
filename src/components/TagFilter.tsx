@@ -31,10 +31,10 @@ export function TagFilter({ tags, activeTag }: TagFilterProps) {
           <button
             key={tag}
             onClick={() => handleTag(tag)}
-            className={`px-3 py-1 rounded-full text-sm font-sans transition-colors duration-200 cursor-pointer ${
+            className={`px-3 py-1 rounded-full text-sm font-sans transition-all duration-200 cursor-pointer border ${
               isActive
-                ? 'bg-accent text-bg'
-                : 'bg-card text-muted hover:text-fg'
+                ? 'bg-accent text-white border-accent scale-105'
+                : 'bg-transparent text-muted border-border hover:text-fg hover:border-fg/30 hover:scale-[1.03]'
             }`}
           >
             {tag}

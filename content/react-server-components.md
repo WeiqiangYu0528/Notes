@@ -1,9 +1,13 @@
 ---
-title: "Understanding React Server Components"
-date: "2026-03-25"
-tags: ["dev", "react"]
-summary: "A deep dive into RSC architecture and how it changes the mental model for data fetching."
-draft: false
+title: Understanding React Server Components
+date: '2026-03-25'
+tags:
+  - dev
+  - react
+summary: >-
+  A deep dive into RSC architecture and how it changes the mental model for data
+  fetching.
+draft: true
 ---
 
 ## What Are Server Components?

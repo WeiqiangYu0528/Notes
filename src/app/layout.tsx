@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Lora, Inter } from 'next/font/google'
+import { Playfair_Display, Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Header } from '@/components/Header'
@@ -9,9 +9,9 @@ import { siteConfig } from '../../site.config'
 
 export const dynamic = 'force-dynamic'
 
-const lora = Lora({
+const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-lora',
+  variable: '--font-playfair',
   display: 'swap',
 })
 
@@ -37,7 +37,7 @@ export default function RootLayout({
   const searchIndex = buildSearchIndex()
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${lora.variable} ${inter.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${playfairDisplay.variable} ${inter.variable}`}>
       <body>
         <ThemeProvider>
           <Header />

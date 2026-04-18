@@ -12,14 +12,14 @@ const editorialCodeLightTokenColors = [
       'string.comment',
     ],
     settings: {
-      foreground: '#7f6b5b',
+      foreground: '#8a7d6e',
       fontStyle: 'italic',
     },
   },
   {
     scope: ['keyword', 'storage', 'storage.type'],
     settings: {
-      foreground: '#9a452f',
+      foreground: '#5c4d8a',
     },
   },
   {
@@ -31,7 +31,7 @@ const editorialCodeLightTokenColors = [
       'entity.name',
     ],
     settings: {
-      foreground: '#674856',
+      foreground: '#6e4a6e',
     },
   },
   {
@@ -66,7 +66,7 @@ const editorialCodeLightTokenColors = [
       'constant',
     ],
     settings: {
-      foreground: '#986127',
+      foreground: '#b86b4a',
     },
   },
   {
@@ -77,7 +77,7 @@ const editorialCodeLightTokenColors = [
       'variable.language',
     ],
     settings: {
-      foreground: '#40332a',
+      foreground: '#3d2d23',
     },
   },
   {
@@ -91,20 +91,20 @@ const editorialCodeLightTokenColors = [
       foreground: '#8f7d6c',
     },
   },
-] as const
+]
 
 const editorialCodeLightTheme = {
   name: 'editorial-code-light',
   type: 'light',
   colors: {
-    'editor.background': '#f3ebe2',
-    'editor.foreground': '#3f3128',
+    'editor.background': '#f5f4ed',
+    'editor.foreground': '#3d2d23',
   },
   settings: [
     {
       settings: {
-        foreground: '#3f3128',
-        background: '#f3ebe2',
+        foreground: '#3d2d23',
+        background: '#f5f4ed',
       },
     },
     ...editorialCodeLightTokenColors,
@@ -112,8 +112,8 @@ const editorialCodeLightTheme = {
   tokenColors: [
     {
       settings: {
-        foreground: '#3f3128',
-        background: '#f3ebe2',
+        foreground: '#3d2d23',
+        background: '#f5f4ed',
       },
     },
     ...editorialCodeLightTokenColors,
@@ -128,14 +128,14 @@ const editorialCodeDarkTokenColors = [
       'string.comment',
     ],
     settings: {
-      foreground: '#66748f',
+      foreground: '#6e6478',
       fontStyle: 'italic',
     },
   },
   {
     scope: ['keyword', 'storage', 'storage.type'],
     settings: {
-      foreground: '#88c0d0',
+      foreground: '#a68dcf',
     },
   },
   {
@@ -147,7 +147,7 @@ const editorialCodeDarkTokenColors = [
       'entity.name',
     ],
     settings: {
-      foreground: '#81a1c1',
+      foreground: '#d4926e',
     },
   },
   {
@@ -159,7 +159,7 @@ const editorialCodeDarkTokenColors = [
       'support',
     ],
     settings: {
-      foreground: '#d8dee9',
+      foreground: '#c4b8a8',
     },
   },
   {
@@ -193,7 +193,7 @@ const editorialCodeDarkTokenColors = [
       'variable.language',
     ],
     settings: {
-      foreground: '#eceff4',
+      foreground: '#d4cdc2',
     },
   },
   {
@@ -204,23 +204,23 @@ const editorialCodeDarkTokenColors = [
       'punctuation.section.embedded',
     ],
     settings: {
-      foreground: '#93a4c3',
+      foreground: '#8a7d90',
     },
   },
-] as const
+]
 
 const editorialCodeDarkTheme = {
   name: 'editorial-code-dark',
   type: 'dark',
   colors: {
-    'editor.background': '#161d29',
-    'editor.foreground': '#eceff4',
+    'editor.background': '#221c2a',
+    'editor.foreground': '#e8e2d8',
   },
   settings: [
     {
       settings: {
-        foreground: '#eceff4',
-        background: '#161d29',
+        foreground: '#e8e2d8',
+        background: '#221c2a',
       },
     },
     ...editorialCodeDarkTokenColors,
@@ -228,8 +228,8 @@ const editorialCodeDarkTheme = {
   tokenColors: [
     {
       settings: {
-        foreground: '#eceff4',
-        background: '#161d29',
+        foreground: '#e8e2d8',
+        background: '#221c2a',
       },
     },
     ...editorialCodeDarkTokenColors,

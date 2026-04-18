@@ -60,9 +60,9 @@ export function TableOfContents({ items }: { items: TOCItem[] }) {
               href={`#${item.id}`}
               onClick={() => setActiveId(item.id)}
               aria-current={activeId === item.id ? 'location' : undefined}
-              className={`text-sm font-sans transition-colors duration-200 block ${
+              className={`text-sm font-sans transition-all duration-200 block ${
                 activeId === item.id
-                  ? 'text-accent'
+                  ? 'text-accent translate-x-1'
                   : 'text-muted hover:text-fg'
               }`}
             >

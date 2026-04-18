@@ -42,3 +42,10 @@ next-env.d.ts
 
 .superpowers/
 .worktrees/
+
+# Unnecessary files
+*.png
+token
+.playwright-*/
+.claude/launch.json
+.claude/plans/
